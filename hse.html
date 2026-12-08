@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ricerca normativa HSE</title>
+<meta name="description" content="Scrivi un argomento di ambiente, energia, antincendio o sicurezza sul lavoro: ottieni ricerche già pronte sui siti ufficiali (Normattiva, Gazzetta Ufficiale, EUR-Lex, MASE, INAIL e altri).">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hub.css">
+<style>
+/* Layout: testata con illustrazione, casella di ricerca con esempi, poi la griglia delle fonti ufficiali. */
+.head{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:24px;align-items:center}
+@media (max-width:700px){.head{grid-template-columns:minmax(0,1fr)}.head .ill-box{display:none}}
+.qbox{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.qbox label{font-size:.78rem;font-weight:600;color:var(--muted)}
+.qrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+#q{flex:1 1 320px;font:inherit;font-size:1.1rem;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:6px;min-height:52px;padding:0 14px}
+#q:focus{border-color:var(--accent)}
+.btn{font:inherit;font-weight:600;border-radius:6px;min-height:52px;padding:0 22px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent)}
+.ex{font-size:.88rem;color:var(--muted);margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.ex button{font:inherit;font-size:.88rem;border:0;background:none;color:var(--accent-text);text-decoration:underline;cursor:pointer;padding:6px 2px;min-height:32px}
+h2.t{font-family:var(--f-display);font-weight:600;font-size:1.25rem;margin:30px 0 4px}
+.info{color:var(--muted);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.src{display:block;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.src:hover{border-color:var(--brand-text)}
+.src b{display:block;font-family:var(--f-display);font-size:1.08rem;color:var(--brand-text)}
+.src span{font-size:.9rem;color:var(--muted)}
+.src.off{opacity:.55;pointer-events:none}
+</style>
+</head>
+<body>
+<script src="hub.js"></script>
+<script src="ill.js"></script>
+<main class="ah-wrap">
+  <header class="head">
+    <div>
+      <div class="ah-eyebrow">Ambiente · Energia · Antincendio · Sicurezza sul lavoro</div>
+      <h1 class="ah-h1">Ricerca normativa HSE</h1>
+      <p class="ah-lead">Scrivi un argomento o un obbligo: trovi ricerche già pronte sui siti ufficiali, per verificare il testo vigente della norma.</p>
+    </div>
+    <div class="ill-box" data-ill="hse"></div>
+  </header>
+
+  <form class="qbox" id="f" autocomplete="off">
+    <label for="q">Argomento, obbligo o norma</label>
+    <div class="qrow"><input id="q" type="search" placeholder="es. verifiche periodiche impianti di messa a terra"><button class="btn" type="submit">Cerca</button></div>
+    <div class="ex" id="ex"><span>Prova:</span></div>
+  </form>
+
+  <h2 class="t">Fonti ufficiali</h2>
+  <p class="info" id="info">Scrivi un argomento: qui compaiono le ricerche già pronte.</p>
+  <div class="grid" id="grid"></div>
+  <p class="ah-foot">Le ricerche si aprono in una nuova scheda sui siti indicati. Per citare una norma in audit controlla sempre il testo vigente sulla fonte ufficiale.</p>
+</main>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var EX=['autorizzazione generale emissioni lavorazioni meccaniche','verifiche impianti di messa a terra','diagnosi energetica obbligo','registro F-gas','RENTRI registro carico scarico'];
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  $('#ex').innerHTML+=EX.map(function(e){return ' <button type="button" data-e="'+esc(e)+'">'+esc(e)+'</button>'}).join('');
+  function render(){
+    var s=$('#q').value.trim();
+    if(!s){$('#grid').innerHTML='';$('#info').textContent='Scrivi un argomento: qui compaiono le ricerche già pronte.';return}
+    $('#info').textContent='Ricerche pronte per «'+s+'». Si aprono in una nuova scheda.';
+    var e=encodeURIComponent(s),g=function(site){return 'https://www.google.com/search?q='+e+'+site%3A'+site};
+    var L=[
+     ['Normattiva','Testo vigente delle norme italiane',g('normattiva.it')],
+     ['Gazzetta Ufficiale','Pubblicazioni ufficiali, decreti e DM recenti',g('gazzettaufficiale.it')],
+     ['EUR-Lex','Regolamenti e direttive UE, versioni consolidate','https://eur-lex.europa.eu/search.html?scope=EURLEX&text='+e+'&lang=it&type=quick&qid=1'],
+     ['MASE','Ministero dell’Ambiente e della Sicurezza Energetica',g('mase.gov.it')],
+     ['INL e Ministero del Lavoro','Circolari, interpelli, TU 81/08 coordinato','https://www.google.com/search?q='+e+'+site%3Aispettorato.gov.it+OR+site%3Alavoro.gov.it'],
+     ['INAIL','Linee guida e quaderni tecnici',g('inail.it')],
+     ['Vigili del Fuoco','Prevenzione incendi, testi coordinati',g('vigilfuoco.it')],
+     ['ISPRA / SNPA','Linee guida tecniche ambientali','https://www.google.com/search?q='+e+'+site%3Aisprambiente.gov.it+OR+site%3Asnpambiente.it'],
+     ['ENEA e GSE','Diagnosi energetiche, certificati bianchi','https://www.google.com/search?q='+e+'+site%3Aenea.it+OR+site%3Agse.it'],
+     ['RENTRI e Albo gestori','Rifiuti: registri, FIR, delibere','https://www.google.com/search?q='+e+'+site%3Arentri.gov.it+OR+site%3Aalbonazionalegestoriambientali.it'],
+     ['ECHA','REACH e CLP',g('echa.europa.eu')],
+     ['Regione e Province','Norme regionali e autorizzazioni locali','https://www.google.com/search?q='+e+'+regione+OR+provincia+delibera'],
+     ['Novità di settore','Certifico, PuntoSicuro: per individuare aggiornamenti','https://www.google.com/search?q='+e+'+site%3Acertifico.com+OR+site%3Apuntosicuro.it']];
+    $('#grid').innerHTML=L.map(function(x){return '<a class="src" href="'+x[2]+'" target="_blank" rel="noopener"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></a>'}).join('')}
+  $('#f').addEventListener('submit',function(ev){ev.preventDefault();render()});
+  $('#ex').addEventListener('click',function(ev){var b=ev.target.closest('[data-e]');if(b){$('#q').value=b.dataset.e;render()}});
+  $('#q').addEventListener('input',render);
+})();
+</script>
+</body>
+</html>
