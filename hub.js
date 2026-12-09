@@ -2,7 +2,6 @@
 (function () {
   var items = [
     ['index.html', 'Home', ''],
-    ['hse.html', 'Norme HSE', ''],
     ['ped.html', 'PED', ''],
     ['seveso.html', 'Seveso III', ''],
     ['antincendio.html', 'Antincendio', ''],
