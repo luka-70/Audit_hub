@@ -5,7 +5,8 @@
     ['ped.html', 'PED', ''],
     ['seveso.html', 'Seveso III', ''],
     ['antincendio.html', 'Antincendio', ''],
-    ['piano.html', 'Piano di audit', '']
+    ['piano.html', 'Piano di audit', ''],
+    ['normativa.html', 'Ricerca normativa', '']
   ];
   var file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   if (file === '') file = 'index.html';
